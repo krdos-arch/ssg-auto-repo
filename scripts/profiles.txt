@@ -1,0 +1,30 @@
+# 인벤토리 대상 프로필 (한 줄에 하나, # 은 주석)
+# base 로그인 프로필(ssgd-iam, ssg-dept-security)은 역할 전환 프로필을 통해서만 사용하므로 제외
+
+# 신세계ON
+ON-ssgd-dev
+ON-ssgd-devops
+ON-ssgd-dwdev
+ON-ssgd-dwprd
+ON-ssgd-dwstg
+ON-dept_aws
+ON-ssgd-log
+ON-ssgd-net
+ON-ssgd-prd
+ON-ssgd-sec
+ON-ssgd-shr
+ON-ssgd-stg
+ON-lims-dev
+ON-lims-prd
+ON-ssgd-axdev
+ON-ssgd-axprd
+
+# 디지털스토어
+DS-ssg-dept-dev
+DS-ssg-dept-stg
+DS-ssg-dept-prd
+DS-ssg-dept-com
+
+# 시코르
+chicor-dev-login
+chicor-prd-login

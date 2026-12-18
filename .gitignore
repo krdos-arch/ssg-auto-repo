@@ -1,0 +1,11 @@
+# 인벤토리 결과 (리소스 상세 포함, 커밋 금지)
+out/
+
+# 개인 권한 설정
+.claude/settings.local.json
+
+# 자격 증명 파일 방지
+*.pem
+*.key
+credentials
+.env
