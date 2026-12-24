@@ -1,14 +1,37 @@
 #!/usr/bin/env bash
 # ssg 명령 진입점 (Git Bash 에서 사용)
-#   ssg            → 계정 그룹 메뉴 (인증 → 대상 계정 검증 → 인벤토리)
+#   ssg            → 서비스 선택 (AWS / Datadog)
+#   ssg aws        → AWS 계정 그룹 메뉴 (인증 → 대상 계정 검증 → 인벤토리)
+#   ssg datadog    → Datadog 모니터 메뉴 (조회 / 내려받기 / 수정)
 #   ssg report     → (예정) 전체 / 미사용 리소스 리포트
 #   ssg help       → 명령 목록
 # $0 may use backslashes when called from ssg.cmd (%~dp0), so strip both separators
 ROOT="$(cd "${0%[/\\]*}/.." && pwd)"
 
-case "${1:-menu}" in
-  menu)
+CMD="${1:-menu}"
+[ $# -gt 0 ] && shift
+
+if [ "$CMD" = "menu" ]; then
+  echo "=== 서비스 선택 ==="
+  echo "  1) AWS"
+  echo "  2) Datadog"
+  echo "  q) 종료"
+  read -r -p "선택: " choice
+  echo
+  case "$choice" in
+    1) CMD="aws" ;;
+    2) CMD="datadog" ;;
+    q|Q) exit 0 ;;
+    *) echo "잘못된 선택: $choice"; exit 1 ;;
+  esac
+fi
+
+case "$CMD" in
+  aws)
     exec bash "$ROOT/scripts/menu.sh"
+    ;;
+  datadog)
+    exec bash "$ROOT/scripts/datadog-menu.sh" "$@"
     ;;
   report)
     echo "ssg report: 아직 구현 전입니다. (예정: 전체 리소스 / 미사용 리소스 리포트)"
@@ -16,11 +39,14 @@ case "${1:-menu}" in
     ;;
   help|-h|--help)
     echo "사용법: ssg [명령]"
-    echo "  ssg          계정 그룹 메뉴 실행"
-    echo "  ssg report   (예정) 리소스 리포트"
+    echo "  ssg                  서비스 선택 (AWS / Datadog)"
+    echo "  ssg aws              AWS 계정 그룹 메뉴 실행"
+    echo "  ssg datadog          Datadog 모니터 메뉴 실행"
+    echo "  ssg datadog logout   저장된 Datadog 키 삭제"
+    echo "  ssg report           (예정) 리소스 리포트"
     ;;
   *)
-    echo "알 수 없는 명령: $1  (ssg help 참고)"
+    echo "알 수 없는 명령: $CMD  (ssg help 참고)"
     exit 1
     ;;
 esac
